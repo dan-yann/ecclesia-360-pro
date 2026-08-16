@@ -1,0 +1,6 @@
+{
+  "name": "Ecclesia360",
+  "description": "Plateforme SaaS complète de gestion d'église en Afrique (Membres, Finances, Chorales, Événements, Streaming, IA Assistant, Bible, etc.)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
