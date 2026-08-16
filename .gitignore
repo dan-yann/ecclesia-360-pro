@@ -5,3 +5,4 @@ dist/
 .env.local.ancien
 .env.local.example
 .DS_Store
+node_modules
