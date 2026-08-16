@@ -20,6 +20,14 @@ import {
 export const DashboardView: React.FC = () => {
   const { activeChurch, members, transactions, events, choirs, setActiveView, addToast, t } = useApp();
 
+  if (!activeChurch) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <p className="text-sm text-slate-400">Chargement de votre église...</p>
+      </div>
+    );
+  }
+
   const totalMembers = members.length > 0 ? members.length : activeChurch.membersCount;
   const recentTransactions = transactions.slice(0, 4);
   const upcomingEvents = events.slice(0, 2);

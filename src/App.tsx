@@ -37,6 +37,23 @@ const MainContent: React.FC = () => {
     );
   }
 
+  // Protection globale : toutes les vues internes (sauf superadmin) ont besoin
+  // d'une église active chargée. Sans ce garde, un clic vers dashboard/members/...
+  // juste après l'inscription (le temps que activeChurch se charge) fait planter
+  // le composant visé avec une erreur "Cannot read properties of null", ce qui
+  // casse toute la réactivité de l'app React.
+  if (activeView !== 'superadmin' && !activeChurch) {
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col transition-colors">
+        <Header />
+        <div className="flex-1 flex items-center justify-center">
+          <p className="text-sm text-slate-400">Chargement de votre église...</p>
+        </div>
+        <AuthModal />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col transition-colors">
       <Header />
