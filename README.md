@@ -18,3 +18,4 @@ View your app in AI Studio: https://ai.studio/apps/8de347e8-75c4-422d-af89-98ea4
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+# ecclesia360
