@@ -20,7 +20,16 @@ import {
 } from 'lucide-react';
 
 export const LandingPage: React.FC = () => {
-  const { setActiveView, setAuthModalOpen, t } = useApp();
+   const { setActiveView, setAuthModalOpen, session, t } = useApp();
+  const [currency, setCurrency] = useState<'FCFA' | 'EUR' | 'USD'>('FCFA');
+
+  const goToDashboard = () => {
+    if (session) {
+      goToDashboard;
+    } else {
+      setAuthModalOpen(true);
+    }
+  };
   const [currency, setCurrency] = useState<'FCFA' | 'EUR' | 'USD'>('FCFA');
 
   // Taux indicatifs — le FCFA (XOF/XAF) est arrimé à taux fixe à l'euro (1€ = 655,957 FCFA).
@@ -115,7 +124,7 @@ export const LandingPage: React.FC = () => {
         <Sparkles className="w-4 h-4 text-amber-400 animate-pulse" />
         <span>{t('hero.banner')}</span>
         <button
-          onClick={() => setActiveView('dashboard')}
+          onClick={() => goToDashboard}
           className="ml-2 underline font-bold text-amber-300 hover:text-white transition-colors"
         >
           {t('hero.bannerCta')}
@@ -147,7 +156,7 @@ export const LandingPage: React.FC = () => {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
               <button
-                onClick={() => setActiveView('dashboard')}
+                onClick={() => goToDashboard}
                 className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-900 via-blue-800 to-amber-500 hover:from-blue-950 hover:to-amber-600 text-white font-extrabold text-base shadow-xl hover:shadow-2xl hover:scale-[1.02] transition-all flex items-center justify-center gap-3"
               >
                 <span>{t('hero.ctaDashboard')}</span>
@@ -235,7 +244,7 @@ export const LandingPage: React.FC = () => {
 
               <div className="text-center pt-2">
                 <button
-                  onClick={() => setActiveView('dashboard')}
+                  onClick={() => goToDashboard}
                   className="px-6 py-2.5 rounded-xl bg-blue-900 text-amber-400 font-bold text-xs hover:bg-blue-950 transition-all inline-flex items-center gap-2"
                 >
                   <Play className="w-4 h-4 fill-amber-400" /> Essayer l'application en direct
@@ -524,7 +533,7 @@ export const LandingPage: React.FC = () => {
           <div>
             <h4 className="font-bold text-white mb-3">Produit</h4>
             <ul className="space-y-2">
-              <li><button onClick={() => setActiveView('dashboard')} className="hover:text-amber-400">Tableau de bord</button></li>
+              <li><button onClick={() => goToDashboard} className="hover:text-amber-400">Tableau de bord</button></li>
               <li><button onClick={() => setActiveView('members')} className="hover:text-amber-400">Gestion des membres</button></li>
               <li><button onClick={() => setActiveView('finances')} className="hover:text-amber-400">Mobile Money & Finances</button></li>
               <li><button onClick={() => setActiveView('ai')} className="hover:text-amber-400">Assistant IA Gemini</button></li>
