@@ -20,6 +20,7 @@ import {
 export const DashboardView: React.FC = () => {
   const { activeChurch, members, transactions, events, choirs, setActiveView, addToast, t } = useApp();
 
+ 
   if (!activeChurch) {
     return (
       <div className="flex items-center justify-center h-64">
