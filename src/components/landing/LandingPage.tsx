@@ -29,8 +29,8 @@ export const LandingPage: React.FC = () => {
     } else {
       setAuthModalOpen(true);
     }
-  };
-  const [currency, setCurrency] = useState<'FCFA' | 'EUR' | 'USD'>('FCFA');
+  }
+
 
   // Taux indicatifs — le FCFA (XOF/XAF) est arrimé à taux fixe à l'euro (1€ = 655,957 FCFA).
   // Le taux USD est approximatif : à ajuster régulièrement selon le marché.
